@@ -722,3 +722,790 @@ R₃ = E/I₃ = 200/0,25 = 800 Ω</span></div>
 <!-- FIN UNIDAD 2                                                 -->
 <!-- ============================================================ -->
 </html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álgebra de Boole · Unidad 3 — TCySO 1653</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f2ec;
+    --panel:#ffffff;
+    --ink:#182230;
+    --ink-soft:#3d4a5c;
+    --line:#dcd8ce;
+    --signal:#e08432;      /* 1 / verdadero / activo */
+    --signal-deep:#c26a1e;
+    --off:#8b96a3;         /* 0 / falso / inactivo */
+    --accent:#2b6d86;      /* azul UBA para vínculos/títulos */
+    --accent-soft:#e7f0f2;
+    --lab:#131c28;         /* panel oscuro del laboratorio */
+    --lab-line:#2a3a4d;
+    --radius:14px;
+    --maxw:920px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:74px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+  /* ---------- top nav ---------- */
+  header.top{
+    position:sticky;top:0;z-index:40;background:rgba(244,242,236,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .top-inner{max-width:var(--maxw);margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:16px}
+  .brand{font-family:"Fraunces",serif;font-weight:900;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+  .brand .b0{color:var(--off)}.brand .b1{color:var(--signal)}
+  nav.jump{margin-left:auto;overflow-x:auto;display:flex;gap:2px;-ms-overflow-style:none;scrollbar-width:none}
+  nav.jump::-webkit-scrollbar{display:none}
+  nav.jump a{font-size:13.5px;color:var(--ink-soft);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap}
+  nav.jump a:hover{background:var(--accent-soft);color:var(--accent)}
+  @media(max-width:720px){nav.jump{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 34px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:13px;color:var(--accent);font-weight:600;margin:0 0 14px}
+  h1.title{font-family:"Fraunces",serif;font-weight:900;font-size:clamp(44px,9vw,84px);line-height:.95;letter-spacing:-.02em;margin:0}
+  .hero p.lead{font-size:19px;color:var(--ink-soft);max-width:60ch;margin:20px 0 0}
+  .binrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:30px}
+  .bit{font-family:"JetBrains Mono",monospace;font-weight:700;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--off);cursor:pointer;user-select:none;transition:all .15s}
+  .bit.on{background:var(--signal);border-color:var(--signal-deep);color:#fff;box-shadow:0 3px 10px rgba(224,132,50,.35)}
+  .hint{font-size:13.5px;color:var(--off);margin-top:10px}
+
+  /* ---------- toc ---------- */
+  .toc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin:38px 0}
+  .toc h2{font-family:"Fraunces",serif;font-size:20px;margin:0 0 14px}
+  .toc ol{margin:0;padding-left:0;list-style:none;counter-reset:t;columns:2;column-gap:34px}
+  @media(max-width:620px){.toc ol{columns:1}}
+  .toc li{counter-increment:t;margin:0 0 9px;break-inside:avoid}
+  .toc a{text-decoration:none;color:var(--ink);display:flex;gap:11px;align-items:baseline;padding:3px 0}
+  .toc a:hover{color:var(--accent)}
+  .toc a::before{content:counter(t,decimal-leading-zero);font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--signal);font-weight:700;min-width:22px}
+
+  /* ---------- sections ---------- */
+  section{padding:46px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--signal-deep);font-weight:700;margin:0 0 6px}
+  h2.sec{font-family:"Fraunces",serif;font-weight:600;font-size:clamp(28px,5vw,38px);letter-spacing:-.01em;margin:0 0 6px;line-height:1.05}
+  h3{font-family:"Fraunces",serif;font-weight:600;font-size:23px;margin:34px 0 10px}
+  h4{font-size:16px;font-weight:600;margin:22px 0 6px;color:var(--ink)}
+  p{max-width:68ch}
+  .sec-lead{color:var(--ink-soft);font-size:18px;max-width:66ch;margin-top:4px}
+  a.link{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  a.link:hover{border-color:var(--accent)}
+  strong{font-weight:600}
+
+  /* notation helpers */
+  code,.mono{font-family:"JetBrains Mono",monospace;font-size:.94em}
+  .expr{font-family:"JetBrains Mono",monospace;font-weight:500;background:var(--accent-soft);color:var(--ink);padding:2px 7px;border-radius:6px;white-space:nowrap;display:inline-block}
+  .ov{text-decoration:overline;text-decoration-thickness:1.6px}
+
+  /* callouts */
+  .note{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0;font-size:15.5px;color:var(--ink-soft)}
+  .note b{color:var(--accent)}
+  .tip{background:#fdf3e8;border-left:4px solid var(--signal);border-radius:0 10px 10px 0;padding:14px 18px;margin:20px 0;font-size:15.5px;color:#7a4c1c}
+  .tip b{color:var(--signal-deep)}
+
+  /* postulate / theorem grid */
+  .laws{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+  @media(max-width:600px){.laws{grid-template-columns:1fr}}
+  .law{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .law .tag{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--signal-deep);letter-spacing:.02em}
+  .law .name{font-weight:600;font-size:15px;margin:2px 0 8px}
+  .law .f{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--ink);display:block;margin:3px 0}
+
+  /* generic table */
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-family:"JetBrains Mono",monospace;font-size:15px}
+  caption{caption-side:top;text-align:left;font-family:"Inter",sans-serif;font-weight:600;font-size:14px;color:var(--ink-soft);margin-bottom:6px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:center}
+  thead th{background:var(--ink);color:#fff;font-weight:600}
+  td.c1{color:var(--signal-deep);font-weight:700}
+  td.c0{color:var(--off)}
+  tbody tr:nth-child(even){background:#faf9f5}
+
+  /* demo proof */
+  .proof{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0;font-family:"JetBrains Mono",monospace;font-size:15px;line-height:2}
+  .proof .step{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .proof .why{color:var(--off);font-size:12.5px;font-family:"Inter",sans-serif}
+
+  /* ---------- gate reference cards ---------- */
+  .gates{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:14px;margin:22px 0}
+  .gate{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .gate h4{margin:0 0 2px;font-family:"Fraunces",serif;font-size:19px}
+  .gate .sym{height:66px;display:grid;place-items:center;margin:8px 0}
+  .gate .sym svg{height:58px;width:auto}
+  .gate .ex{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--accent);margin:4px 0 10px}
+  .gate table{font-size:12.5px;margin:0}
+  .gate th,.gate td{padding:3px 5px}
+  .stroke{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+  .wire{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+
+  /* ---------- interactive lab ---------- */
+  .lab{background:var(--lab);border-radius:18px;padding:26px 24px;margin:26px 0;color:#e8edf3}
+  .lab h3{color:#fff;margin:0 0 4px}
+  .lab .sub{color:#93a2b4;font-size:14.5px;margin:0 0 20px;max-width:60ch}
+  .gate-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .gate-pick button{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;background:transparent;color:#9fb0c2;border:1px solid var(--lab-line);border-radius:9px;padding:8px 13px;cursor:pointer;transition:all .15s}
+  .gate-pick button:hover{border-color:var(--signal);color:#fff}
+  .gate-pick button.active{background:var(--signal);border-color:var(--signal);color:#fff}
+  .stage{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center}
+  @media(max-width:640px){.stage{grid-template-columns:1fr;justify-items:center;gap:16px}}
+  .inputs{display:flex;flex-direction:column;gap:14px}
+  .switch{display:flex;align-items:center;gap:12px}
+  .switch .lbl{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px;width:16px;color:#cdd8e4}
+  .toggle{position:relative;width:70px;height:34px;border-radius:20px;background:#26364a;border:1px solid var(--lab-line);cursor:pointer;transition:background .18s}
+  .toggle.on{background:var(--signal)}
+  .toggle .knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .18s;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--off)}
+  .toggle.on .knob{left:41px;color:var(--signal-deep)}
+  .lab-sym{display:grid;place-items:center}
+  .lab-sym svg{width:170px;height:auto}
+  .lab-sym .stroke{stroke:#cdd8e4}
+  .lab-sym .wire{stroke:#5c6f84;transition:stroke .18s}
+  .lab-sym .wire.hot{stroke:var(--signal)}
+  .out{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .lamp{width:60px;height:60px;border-radius:50%;background:#26364a;border:2px solid var(--lab-line);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:24px;color:#5c6f84;transition:all .2s}
+  .lamp.on{background:radial-gradient(circle at 40% 35%,#ffd18a,var(--signal));border-color:#ffd18a;color:#7a3f0a;box-shadow:0 0 26px rgba(224,132,50,.6)}
+  .out .zlabel{font-family:"JetBrains Mono",monospace;font-size:13px;color:#93a2b4}
+  .lab-tt{margin-top:24px}
+  .lab-tt table{font-size:14px}
+  .lab-tt thead th{background:#0c141e;color:#cdd8e4;border-color:var(--lab-line)}
+  .lab-tt td{border-color:var(--lab-line);color:#b8c5d3}
+  .lab-tt td.c1{color:var(--signal)}
+  .lab-tt td.c0{color:#6d7d90}
+  .lab-tt tbody tr{background:transparent}
+  .lab-tt tr.live td{background:rgba(224,132,50,.14);color:#fff;font-weight:700}
+  .lab-tt tr.live td.c1{color:#ffd18a}
+
+  /* steps for canonical / minimize */
+  .flow{font-family:"JetBrains Mono",monospace;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0;overflow-x:auto}
+  .flow div{padding:3px 0;white-space:nowrap}
+  .flow .r{color:var(--off);font-family:"Inter",sans-serif;font-size:12px;margin-left:8px}
+
+  /* exercise map / accordion */
+  details.ex{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+  details.ex>summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;gap:12px;align-items:center}
+  details.ex>summary::-webkit-details-marker{display:none}
+  details.ex>summary::before{content:"+";font-family:"JetBrains Mono",monospace;color:var(--signal);font-weight:700;font-size:20px;line-height:1}
+  details.ex[open]>summary::before{content:"–"}
+  details.ex>summary .n{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:13px}
+  .ex-body{padding:2px 18px 18px 44px;font-size:15.5px;color:var(--ink-soft)}
+  .ex-body .ans{font-family:"JetBrains Mono",monospace;background:var(--accent-soft);color:var(--ink);padding:2px 6px;border-radius:5px}
+  .vf{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:12px;color:#fff}
+  .vf.v{background:#2e8b57}.vf.f{background:#c0453b}
+
+  /* legend chips */
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+  .chip{font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:5px 13px;color:var(--ink-soft)}
+  .chip b{font-family:"JetBrains Mono",monospace;color:var(--ink)}
+
+  footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--off);font-size:14px}
+  footer b{color:var(--ink-soft)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <span class="brand">Álgebra de B<span class="b0">0</span><span class="b1">1</span> le</span>
+    <nav class="jump">
+      <a href="#intro">Introducción</a>
+      <a href="#postulados">Postulados</a>
+      <a href="#teoremas">Teoremas</a>
+      <a href="#compuertas">Compuertas</a>
+      <a href="#lab">Laboratorio</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#canonicas">Formas canónicas</a>
+      <a href="#minimizar">Minimización</a>
+      <a href="#registros">Registros</a>
+      <a href="#guia">Guía 3</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <p class="kicker">TCySO 1653 · Unidad 3 · Facultad de Ciencias Económicas — UBA</p>
+    <h1 class="title">Álgebra<br>de Boole</h1>
+    <p class="lead">El álgebra que solo conoce dos valores: <strong>0</strong> y <strong>1</strong>. Con esas dos piezas y tres operaciones se describe cómo “piensa” cualquier circuito digital. Esta es tu guía de estudio de la unidad.</p>
+    <div class="binrow" id="binrow" aria-label="Tocá los bits para prenderlos y apagarlos"></div>
+    <p class="hint">Tocá los bits ↑ — así de simple es el universo con el que vamos a trabajar.</p>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <h2>Contenido de la unidad</h2>
+    <ol>
+      <li><a href="#intro">Qué es y de dónde viene</a></li>
+      <li><a href="#dualidad">Principio de dualidad</a></li>
+      <li><a href="#postulados">Postulados de Huntington</a></li>
+      <li><a href="#teoremas">Teoremas y propiedades</a></li>
+      <li><a href="#compuertas">Operaciones y compuertas</a></li>
+      <li><a href="#lab">Laboratorio de compuertas</a></li>
+      <li><a href="#funciones">Función lógica y tabla de verdad</a></li>
+      <li><a href="#canonicas">Formas normales o canónicas</a></li>
+      <li><a href="#minimizar">Minimización y costo lógico</a></li>
+      <li><a href="#nodef">Funciones no totalmente definidas</a></li>
+      <li><a href="#registros">Operaciones con registros</a></li>
+      <li><a href="#guia">Mapa de la Guía 3 (con respuestas)</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. INTRO -->
+  <section id="intro">
+    <p class="eyebrow">01 — FUNDAMENTOS</p>
+    <h2 class="sec">Qué es y de dónde viene</h2>
+    <p class="sec-lead">Una estructura matemática pensada para la lógica binaria, que resulta ser exactamente la que gobierna a los circuitos digitales.</p>
+
+    <p>El álgebra booleana es un sistema matemático deductivo: se define con un <strong>conjunto de elementos</strong>, un <strong>conjunto de operadores</strong> y unos pocos <strong>axiomas</strong> (verdades que se aceptan sin demostrar). Tres nombres marcan su historia:</p>
+
+    <div class="laws">
+      <div class="law">
+        <div class="tag">1854</div>
+        <div class="name">George Boole</div>
+        Presentó un tratamiento sistemático de la lógica y creó el sistema algebraico que hoy lleva su nombre.
+      </div>
+      <div class="law">
+        <div class="tag">1904</div>
+        <div class="name">Edward Huntington</div>
+        Formuló los <strong>postulados</strong> (axiomas) que definen formalmente el álgebra. Son los que vamos a usar.
+      </div>
+      <div class="law">
+        <div class="tag">1938</div>
+        <div class="name">Claude Shannon</div>
+        Demostró que los circuitos eléctricos con interruptores se comportan según este álgebra: nace el <strong>álgebra de interruptores</strong>.
+      </div>
+      <div class="law">
+        <div class="tag">HOY</div>
+        <div class="name">Por qué te importa</div>
+        Rige la lógica binaria, la teoría de conjuntos, la lógica de contactos y pulsadores. Es la base de todo circuito lógico.
+      </div>
+    </div>
+
+    <p>Formalmente, el álgebra de Boole es una estructura definida sobre un conjunto de elementos <span class="expr">M</span> (para nosotros, <span class="expr">{0, 1}</span>) con dos operadores binarios que cumplen los postulados de Huntington:</p>
+
+    <div class="legend">
+      <span class="chip"><b>+</b> &nbsp;OR · suma lógica · unión</span>
+      <span class="chip"><b>·</b> &nbsp;AND · producto lógico · intersección</span>
+      <span class="chip"><b class="ov">A</b> &nbsp;NOT · complemento · negación</span>
+    </div>
+    <p>OR, AND y NOT son las <strong>tres operaciones fundamentales</strong>. Todo lo demás (NAND, NOR, XOR…) se construye combinándolas.</p>
+  </section>
+
+  <!-- 2. DUALIDAD -->
+  <section id="dualidad">
+    <p class="eyebrow">02 — UNA SIMETRÍA ÚTIL</p>
+    <h2 class="sec">Principio de dualidad</h2>
+    <p>A toda ley o relación lógica le corresponde su <strong>ley dual</strong>. Se obtiene intercambiando:</p>
+    <div class="legend">
+      <span class="chip">los <b>+</b> por los <b>·</b> &nbsp;(y viceversa)</span>
+      <span class="chip">los <b>1</b> por los <b>0</b> &nbsp;(y viceversa)</span>
+    </div>
+    <p>Por eso los postulados y teoremas casi siempre vienen en pares (a) y (b): uno es el dual del otro. Aprender uno es, en la práctica, aprender los dos.</p>
+    <div class="tip"><b>Truco de estudio:</b> si demostrás una igualdad, su dual queda demostrada automáticamente. Es la mitad del trabajo por el mismo precio.</div>
+  </section>
+
+  <!-- 3. POSTULADOS -->
+  <section id="postulados">
+    <p class="eyebrow">03 — LOS AXIOMAS</p>
+    <h2 class="sec">Postulados de Huntington</h2>
+    <p class="sec-lead">Las reglas de base. No se demuestran: se aceptan, y todo lo demás se deduce de acá.</p>
+
+    <h3>P1 · Conmutatividad</h3>
+    <div class="laws">
+      <div class="law"><span class="tag">P1a</span><span class="f">A + B = B + A</span></div>
+      <div class="law"><span class="tag">P1b</span><span class="f">A · B = B · A</span></div>
+    </div>
+
+    <h3>P2 · Distributividad</h3>
+    <div class="laws">
+      <div class="law"><span class="tag">P2a</span><span class="f">A·(B+C) = (A·B)+(A·C)</span></div>
+      <div class="law"><span class="tag">P2b</span><span class="f">A+(B·C) = (A+B)·(A+C)</span></div>
+    </div>
+    <div class="note"><b>Ojo con P2b:</b> en el álgebra común esto sería falso, pero en Boole vale. La suma “distribuye” sobre el producto. Es una de las que más se usa para simplificar.</div>
+
+    <h3>P3 · Identidad o invariancia</h3>
+    <div class="laws">
+      <div class="law"><span class="tag">P3a</span><span class="f">A + 0 = A</span></div>
+      <div class="law"><span class="tag">P3b</span><span class="f">A · 1 = A</span></div>
+    </div>
+
+    <h3>P4 · Complemento</h3>
+    <div class="laws">
+      <div class="law"><span class="tag">P4a</span><span class="f">A + <span class="ov">A</span> = 1</span></div>
+      <div class="law"><span class="tag">P4b</span><span class="f">A · <span class="ov">A</span> = 0</span></div>
+    </div>
+    <p>Todo elemento tiene un complemento: sumado a él da 1, multiplicado por él da 0.</p>
+  </section>
+
+  <!-- 4. TEOREMAS -->
+  <section id="teoremas">
+    <p class="eyebrow">04 — LO QUE SE DEDUCE</p>
+    <h2 class="sec">Teoremas y propiedades</h2>
+    <p class="sec-lead">Se <strong>demuestran</strong> a partir de los postulados. Son tu caja de herramientas para simplificar expresiones.</p>
+
+    <div class="laws">
+      <div class="law"><span class="tag">T1 · Idempotencia</span><span class="f">A + A = A</span><span class="f">A · A = A</span></div>
+      <div class="law"><span class="tag">T2 · Elementos nulos</span><span class="f">A + 1 = 1</span><span class="f">A · 0 = 0</span></div>
+      <div class="law"><span class="tag">T3 · Involución</span><span class="f"><span class="ov" style="text-decoration-thickness:1.6px"><span class="ov">A</span></span> = A</span></div>
+      <div class="law"><span class="tag">T4 · Absorción</span><span class="f">A + A·B = A</span><span class="f">A·(A+B) = A</span></div>
+      <div class="law"><span class="tag">T5 · Asociatividad</span><span class="f">A+(B+C) = (A+B)+C</span><span class="f">A·(B·C) = (A·B)·C</span></div>
+      <div class="law"><span class="tag">T6 · De Morgan ★</span><span class="f"><span class="ov">A+B</span> = <span class="ov">A</span>·<span class="ov">B</span></span><span class="f"><span class="ov">A·B</span> = <span class="ov">A</span>+<span class="ov">B</span></span></div>
+    </div>
+
+    <div class="tip"><b>De Morgan es la estrella de la unidad.</b> Permite transformar sumas en productos y viceversa: negar todo el paréntesis equivale a negar cada término e intercambiar la operación. Aparece en casi todos los ejercicios de simplificación.</div>
+
+    <h3>Cómo se ve una demostración</h3>
+    <p>Así se demuestra la idempotencia <span class="expr">A + A = A</span> usando solo postulados. Fijate cómo cada paso se justifica con uno:</p>
+    <div class="proof">
+      <div class="step"><span>A + A = (A + A) · 1</span><span class="why">P3b · identidad</span></div>
+      <div class="step"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = (A + A) · (A + <span class="ov">A</span>)</span><span class="why">P4a · complemento</span></div>
+      <div class="step"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = A + (A · <span class="ov">A</span>)</span><span class="why">P2b · distributividad</span></div>
+      <div class="step"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = A + 0</span><span class="why">P4b · complemento</span></div>
+      <div class="step"><span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = A</span><span class="why">P3a · identidad&nbsp;&nbsp;∎</span></div>
+    </div>
+    <p>El resto de los teoremas se demuestran igual: partís de un lado, aplicás postulados uno por uno, y llegás al otro lado.</p>
+  </section>
+
+  <!-- 5. COMPUERTAS -->
+  <section id="compuertas">
+    <p class="eyebrow">05 — DEL ÁLGEBRA AL CIRCUITO</p>
+    <h2 class="sec">Operaciones y compuertas lógicas</h2>
+    <p class="sec-lead">Cada operación booleana tiene un símbolo físico: la compuerta. Es el bloque con el que se arman los circuitos digitales.</p>
+
+    <p>Estas son las 7 compuertas de la guía, con su expresión y tabla de verdad. Las tres primeras son fundamentales; las otras son combinaciones.</p>
+
+    <div class="gates" id="gateref"></div>
+
+    <div class="note"><b>Cómo leer los símbolos:</b> el circulito (○) en la salida significa <em>negación</em>. Por eso NAND es AND + ○, NOR es OR + ○, y XNOR es XOR + ○. La doble línea de entrada distingue a XOR / XNOR.</div>
+  </section>
+
+  <!-- 6. LAB -->
+  <section id="lab">
+    <p class="eyebrow">06 — PROBALO VOS</p>
+    <h2 class="sec">Laboratorio de compuertas</h2>
+    <p class="sec-lead">Elegí una compuerta, prendé y apagá las entradas, y mirá cómo responde la salida. La fila activa se resalta en la tabla de verdad.</p>
+
+    <div class="lab">
+      <h3>Simulador</h3>
+      <p class="sub">La lámpara se enciende cuando la salida Z = 1. Es la misma idea que un circuito con pulsadores y una lamparita.</p>
+      <div class="gate-pick" id="pick"></div>
+      <div class="stage">
+        <div class="inputs" id="switches"></div>
+        <div class="lab-sym" id="labsym"></div>
+        <div class="out">
+          <div class="lamp" id="lamp">0</div>
+          <div class="zlabel" id="zexpr">Z</div>
+        </div>
+      </div>
+      <div class="lab-tt" id="labtt"></div>
+    </div>
+  </section>
+
+  <!-- 7. FUNCIONES -->
+  <section id="funciones">
+    <p class="eyebrow">07 — DESCRIBIR EL COMPORTAMIENTO</p>
+    <h2 class="sec">Función lógica y tabla de verdad</h2>
+    <p>Una <strong>función lógica</strong> es una expresión formada por variables (A, B, C…) y operaciones (OR, AND, NOT). Por ejemplo:</p>
+    <p style="text-align:center"><span class="expr" style="font-size:18px">Z = A + B · C</span></p>
+    <p>La <strong>tabla de verdad</strong> lista el valor de Z para <em>todas</em> las combinaciones de entrada. Con <span class="expr">n</span> variables hay <span class="expr">2ⁿ</span> filas — es la regla de oro para no olvidarte ninguna.</p>
+
+    <div class="legend">
+      <span class="chip">1 variable → <b>2</b> filas</span>
+      <span class="chip">2 variables → <b>4</b> filas</span>
+      <span class="chip">3 variables → <b>8</b> filas</span>
+      <span class="chip">4 variables → <b>16</b> filas</span>
+    </div>
+
+    <table style="max-width:420px">
+      <caption>Tabla de verdad de Z = A + B·C</caption>
+      <thead><tr><th>A</th><th>B</th><th>C</th><th>Z</th></tr></thead>
+      <tbody>
+        <tr><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td></tr>
+        <tr><td class="c0">0</td><td class="c0">0</td><td class="c1">1</td><td class="c0">0</td></tr>
+        <tr><td class="c0">0</td><td class="c1">1</td><td class="c0">0</td><td class="c0">0</td></tr>
+        <tr><td class="c0">0</td><td class="c1">1</td><td class="c1">1</td><td class="c1">1</td></tr>
+        <tr><td class="c1">1</td><td class="c0">0</td><td class="c0">0</td><td class="c1">1</td></tr>
+        <tr><td class="c1">1</td><td class="c0">0</td><td class="c1">1</td><td class="c1">1</td></tr>
+        <tr><td class="c1">1</td><td class="c1">1</td><td class="c0">0</td><td class="c1">1</td></tr>
+        <tr><td class="c1">1</td><td class="c1">1</td><td class="c1">1</td><td class="c1">1</td></tr>
+      </tbody>
+    </table>
+    <div class="tip"><b>Para armarla ordenada:</b> escribí las combinaciones de entrada como si contaras en binario de 0 hasta 2ⁿ−1 (000, 001, 010, 011…). Así nunca te salteás una fila.</div>
+  </section>
+
+  <!-- 8. CANONICAS -->
+  <section id="canonicas">
+    <p class="eyebrow">08 — LA FORMA ESTÁNDAR</p>
+    <h2 class="sec">Formas normales o canónicas</h2>
+    <p class="sec-lead">Dos maneras “oficiales” de escribir cualquier función, en las que aparecen <strong>todas</strong> las variables en cada término.</p>
+
+    <div class="laws">
+      <div class="law">
+        <span class="tag">MINITÉRMINO (m)</span>
+        <div class="name">Un producto (AND)</div>
+        En él figuran <strong>todas</strong> las variables, negadas o no. Corresponde a una fila donde Z = 1.
+      </div>
+      <div class="law">
+        <span class="tag">MAXITÉRMINO (M)</span>
+        <div class="name">Una suma (OR)</div>
+        En ella figuran <strong>todas</strong> las variables, negadas o no. Corresponde a una fila donde Z = 0.
+      </div>
+    </div>
+
+    <div class="laws">
+      <div class="law">
+        <span class="tag">FND · SPm</span>
+        <div class="name">Forma Normal Disyuntiva</div>
+        <strong>Suma de minitérminos.</strong> Es una suma (OR) de productos (AND). Se arma con las filas donde la función vale 1.
+      </div>
+      <div class="law">
+        <span class="tag">FNC · PSM</span>
+        <div class="name">Forma Normal Conjuntiva</div>
+        <strong>Producto de maxitérminos.</strong> Es un producto (AND) de sumas (OR). Se arma con las filas donde la función vale 0.
+      </div>
+    </div>
+
+    <h3>Cómo obtener la FND desde la tabla de verdad</h3>
+    <p>Mirá solo las filas donde <strong>Z = 1</strong>. En cada una, armá un producto con todas las variables: la que vale 0 va <strong>negada</strong>, la que vale 1 va <strong>sin negar</strong>. Después sumás (OR) todos esos productos.</p>
+
+    <table style="max-width:520px">
+      <caption>Ejemplo — se toman las 5 filas con Z = 1</caption>
+      <thead><tr><th>A</th><th>B</th><th>C</th><th>Z</th><th>Minitérmino</th></tr></thead>
+      <tbody>
+        <tr><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td class="c0">0</td><td>—</td></tr>
+        <tr><td class="c0">0</td><td class="c0">0</td><td class="c1">1</td><td class="c0">0</td><td>—</td></tr>
+        <tr><td class="c0">0</td><td class="c1">1</td><td class="c0">0</td><td class="c0">0</td><td>—</td></tr>
+        <tr class="live"><td class="c0">0</td><td class="c1">1</td><td class="c1">1</td><td class="c1">1</td><td><span class="ov">A</span>BC</td></tr>
+        <tr class="live"><td class="c1">1</td><td class="c0">0</td><td class="c0">0</td><td class="c1">1</td><td>A<span class="ov">B</span><span class="ov">C</span></td></tr>
+        <tr class="live"><td class="c1">1</td><td class="c0">0</td><td class="c1">1</td><td class="c1">1</td><td>A<span class="ov">B</span>C</td></tr>
+        <tr class="live"><td class="c1">1</td><td class="c1">1</td><td class="c0">0</td><td class="c1">1</td><td>AB<span class="ov">C</span></td></tr>
+        <tr class="live"><td class="c1">1</td><td class="c1">1</td><td class="c1">1</td><td class="c1">1</td><td>ABC</td></tr>
+      </tbody>
+    </table>
+    <p style="text-align:center"><span class="expr">Z = <span class="ov">A</span>BC + A<span class="ov">B</span><span class="ov">C</span> + A<span class="ov">B</span>C + AB<span class="ov">C</span> + ABC</span></p>
+    <div class="note"><b>El atajo con Σ:</b> la misma función se escribe <span class="expr">Z = Σm(3,4,5,6,7)</span> — la suma de los minitérminos numerados según el valor decimal de cada fila con Z=1. La FNC se escribe con <span class="expr">Π M(...)</span> usando las filas con Z=0.</div>
+  </section>
+
+  <!-- 9. MINIMIZAR -->
+  <section id="minimizar">
+    <p class="eyebrow">09 — HACERLA MÁS CHICA</p>
+    <h2 class="sec">Minimización y costo lógico</h2>
+    <p class="sec-lead">La forma canónica es larga. Con los postulados y teoremas la reducimos a su <strong>expresión mínima</strong>: menos compuertas, mismo resultado.</p>
+
+    <p>Partiendo de la FND del ejemplo anterior, se simplifica paso a paso:</p>
+    <div class="flow">
+      <div>Z = ABC + AB<span class="ov">C</span> + A<span class="ov">B</span>C + A<span class="ov">B</span><span class="ov">C</span> + <span class="ov">A</span>BC</div>
+      <div>Z = AB(C+<span class="ov">C</span>) + A<span class="ov">B</span>(C+<span class="ov">C</span>) + <span class="ov">A</span>BC <span class="r">agrupo y saco factor común</span></div>
+      <div>Z = AB + A<span class="ov">B</span> + <span class="ov">A</span>BC <span class="r">C+<span class="ov">C</span>=1 &nbsp;(P4a)</span></div>
+      <div>Z = A(B+<span class="ov">B</span>) + <span class="ov">A</span>BC <span class="r">factor común A</span></div>
+      <div>Z = A + <span class="ov">A</span>BC <span class="r">B+<span class="ov">B</span>=1</span></div>
+      <div>Z = A + BC <span class="r">absorción (A+<span class="ov">A</span>X = A+X)</span></div>
+    </div>
+    <p>Pasamos de 5 términos con 3 variables cada uno… a solo <span class="expr">A + BC</span>. Misma tabla de verdad, muchísimo menos circuito.</p>
+
+    <h3>¿Qué es la “función mínima”?</h3>
+    <p>Entre funciones equivalentes (misma tabla de verdad), la mínima es la de menor <strong>costo lógico</strong>. Se compara con tres criterios:</p>
+    <div class="laws">
+      <div class="law"><span class="tag">1</span><div class="name">Menos niveles</div>Menor retardo de propagación → más velocidad.</div>
+      <div class="law"><span class="tag">2</span><div class="name">Menos compuertas</div>Menor tamaño y consumo de energía.</div>
+      <div class="law"><span class="tag">3</span><div class="name">Menos entradas</div>Menor costo económico total.</div>
+    </div>
+    <div class="tip"><b>Más allá del álgebra:</b> cuando las funciones se agrandan, se usan métodos sistemáticos de minimización: <b>Mapa de Karnaugh (Veitch)</b>, <b>Quine–McCluskey</b> y <b>Consenso</b>. El álgebra a mano es la base para entenderlos.</div>
+  </section>
+
+  <!-- 10. NO DEFINIDAS -->
+  <section id="nodef">
+    <p class="eyebrow">10 — CUANDO NO IMPORTA</p>
+    <h2 class="sec">Funciones no totalmente definidas</h2>
+    <p>A veces algunas combinaciones de entrada <strong>nunca se dan</strong> (salvo por error o ruido). No nos importa qué salida tomarían: se anotan con una <strong>X</strong> y se llaman <em>don't care</em> o redundancias.</p>
+    <p>Ejemplo típico: un circuito recibe un dígito decimal 0–9 codificado en binario (BCD, 4 bits). Las combinaciones 10 a 15 no son dígitos válidos → son <span class="expr">X</span>. Esa libertad se aprovecha después para simplificar todavía más la función.</p>
+    <p>En notación con sumatoria, los <em>don't care</em> se agregan aparte con <span class="expr">d(...)</span>:</p>
+    <p style="text-align:center"><span class="expr">Z(A,B,C,D) = Σm(2,3,5,7) + d(10,11,12,13,14,15)</span></p>
+  </section>
+
+  <!-- 11. REGISTROS -->
+  <section id="registros">
+    <p class="eyebrow">11 — BIT A BIT</p>
+    <h2 class="sec">Operaciones con registros</h2>
+    <p>Las mismas operaciones lógicas se aplican no solo a variables de 1 bit, sino a <strong>registros</strong> (conjuntos de bits). La operación se hace <strong>columna por columna</strong>, en la misma posición de cada número.</p>
+
+    <p>Con <span class="expr">A = 10100110</span> y <span class="expr">B = 00111010</span>:</p>
+    <div class="flow">
+      <div>A · B  = 10100110 · 00111010 = 00100010 <span class="r">AND: 1 solo si ambos son 1</span></div>
+      <div>A + B  = 10100110 + 00111010 = 10111110 <span class="r">OR: 1 si al menos uno es 1</span></div>
+      <div>NOT A  = <span class="ov">10100110</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 01011001 <span class="r">invierte cada bit</span></div>
+    </div>
+    <div class="note"><b>Ejercicio 19 de la guía</b> es justamente esto: te dan A, B y C de 8 bits y pedís A+B, B·C, NOT(A+B+C), A⊕C, etc. Hacelas alineando los bits en columnas y aplicando la tabla de verdad de la operación en cada posición.</div>
+  </section>
+
+  <!-- 12. GUIA -->
+  <section id="guia">
+    <p class="eyebrow">12 — A PRACTICAR</p>
+    <h2 class="sec">Mapa de la Guía 3</h2>
+    <p class="sec-lead">Qué pide cada ejercicio y qué tema repasar. Los de Verdadero/Falso traen la respuesta para que te autocorrijas — abrí cada uno cuando ya lo hayas intentado.</p>
+
+    <details class="ex">
+      <summary><span class="n">1</span> Dibujar cada compuerta lógica</summary>
+      <div class="ex-body">Para cada una: nombre, expresión booleana, tabla de verdad y circuito con llaves. → Repasá <a class="link" href="#compuertas">Compuertas</a> y jugá en el <a class="link" href="#lab">Laboratorio</a>.</div>
+    </details>
+
+    <details class="ex">
+      <summary><span class="n">2</span> Verdadero o Falso — igualdades básicas</summary>
+      <div class="ex-body">
+        <p><span class="vf f">F</span> <span class="ans">A + A = 2A</span> — no existe el “2” en Boole; es A+A=A (idempotencia).<br>
+        <span class="vf f">F</span> <span class="ans">1 + 1 = 2</span> — en Boole 1+1=1.<br>
+        <span class="vf v">V</span> <span class="ans">A + 1 = 1</span> — elemento nulo (T2).<br>
+        <span class="vf f">F</span> <span class="ans">A·B̄ = Ā·B̄</span> — por De Morgan da Ā + B.<br>
+        <span class="vf v">V</span> <span class="ans">A · Ā = 0</span> — complemento (P4b).<br>
+        <span class="vf f">F</span> <span class="ans">A+B̄ = Ā·B</span> — por De Morgan da Ā · B.<br>
+        <span class="vf v">V</span> <span class="ans">A · 1 = A</span> — identidad (P3b).<br>
+        <span class="vf f">F</span> <span class="ans">A·A = A²</span> — es A·A = A (idempotencia).<br>
+        <span class="vf v">V</span> <span class="ans">Ā̄ = A</span> — involución (T3).<br>
+        <span class="vf f">F</span> <span class="ans">A·B = A·A</span> — no son iguales en general.</p>
+      </div>
+    </details>
+
+    <details class="ex">
+      <summary><span class="n">3</span> Verdadero o Falso — igualdades con demostración</summary>
+      <div class="ex-body">
+        <p><span class="vf v">V</span> <span class="ans">B + B̄C = B + C</span> · &nbsp;<span class="vf v">V</span> <span class="ans">C + BA = CB + A</span> es <b>F</b> · &nbsp;<span class="vf v">V</span> <span class="ans">A·(B+C) = AC + BA</span> es <b>V</b></p>
+        <p><span class="vf f">F</span> <span class="ans">A(Ā+B) = AB</span> · &nbsp;<span class="vf v">V</span> <span class="ans">ĀB + A + B̄ = A + B̄</span> · &nbsp;<span class="vf v">V</span> el corolario de De Morgan sobre Ā·B̄</p>
+        <p><span class="vf v">V</span> <span class="ans">(C+D)B = CB + BD</span> · &nbsp;<span class="vf v">V</span> <span class="ans">(C+A)(D+A) = A + CD</span> · &nbsp;<span class="vf v">V</span> <span class="ans">D + D̄A = A + D</span></p>
+        <p class="hint" style="color:var(--off);font-size:13.5px">La técnica: aplicar distributividad, complemento (X+X̄=1), idempotencia y absorción hasta que ambos lados coincidan (o no).</p>
+      </div>
+    </details>
+
+    <details class="ex">
+      <summary><span class="n">4</span> Demostrar dos igualdades</summary>
+      <div class="ex-body"><span class="vf v">V</span> <span class="ans">A + ĀB = A + B</span> — se demuestra distribuyendo: (A+Ā)(A+B) = 1·(A+B) = A+B. <br><span class="vf f">F</span> <span class="ans">ĀA = A²</span> — ĀA = 0, no A².</div>
+    </details>
+
+    <details class="ex">
+      <summary><span class="n">5</span> Forma normal o canónica</summary>
+      <div class="ex-body">¿Qué requisitos debe cumplir una suma de productos para llamarse canónica? → Que en <strong>cada</strong> término figuren <strong>todas</strong> las variables. Repasá <a class="link" href="#canonicas">Formas canónicas</a>.</div>
+    </details>
+
+    <details class="ex">
+      <summary><span class="n">6–8</span> Circuitos ↔ tabla de verdad y ecuación</summary>
+      <div class="ex-body">Ejercicios 6 y 7: obtené la tabla de verdad y la ecuación de circuitos con llaves (serie = AND, paralelo = OR). El 8 suma una tercera variable: <span class="ans">Z = A·(B+C)</span>. → Repasá <a class="link" href="#funciones">Función y tabla de verdad</a>.</div>
+    </details>
+
+    <details class="ex">
+      <summary><span class="n">8*–9</span> Dibujar circuitos y armar tablas desde la función</summary>
+      <div class="ex-body">Representá funciones como <span class="ans">Z = A·B·C</span> (todo en serie) o <span class="ans">Z = A+B+C</span> (todo en paralelo) con pulsadores. Después obtené tablas de verdad de f1, f2, f3, f4.</div>
+    </details>
+
+    <details class="ex">
+      <summary><span class="n">11</span> Escribir como sumatoria de minitérminos</summary>
+      <div class="ex-body">Tomás la expresión, la desarrollás con distributividad hasta que cada término tenga todas las variables, y agrupás. → Repasá <a class="link" href="#canonicas">FND · SPm</a>.</div>
+    </details>
+
+    <details class="ex">
+      <summary><span class="n">12</span> Función del circuito → suma de minitérminos</summary>
+      <div class="ex-body">La respuesta del modelo: el circuito da <span class="ans">f = Ā·B̄·C</span> — un único minitérmino.</div>
+    </details>
+
+    <details class="ex">
+      <summary><span class="n">13</span> Función del circuito y expresión mínima</summary>
+      <div class="ex-body">Aplicando teoremas, todo se reduce a <span class="ans">Z = CD</span>. Un buen ejemplo de cuánto simplifica De Morgan.</div>
+    </details>
+
+    <details class="ex">
+      <summary><span class="n">14–17</span> Análisis y síntesis de circuitos</summary>
+      <div class="ex-body">Del circuito a la tabla (14, 16) y de la tabla al circuito partiendo de minitérminos (15, 17). El 15 se sintetiza como <span class="ans">Z = ĀB + BC + AB̄C̄</span>. Son los ejercicios integradores de la unidad.</div>
+    </details>
+
+    <details class="ex">
+      <summary><span class="n">16 · 18</span> Verdadero/Falso con criterio de función equivalente</summary>
+      <div class="ex-body">Comparás dos circuitos aplicando De Morgan para ver si dan la misma función. El truco: convertí ambos a la misma forma (por ejemplo Ā+B̄) y fijate si coinciden.</div>
+    </details>
+
+    <details class="ex">
+      <summary><span class="n">19</span> Operaciones con registros de 8 bits</summary>
+      <div class="ex-body">A = 10110100, B = 11000110, C = 01001110. Resolvé A+B, B·C, NOT(A+B+C), A⊕C, etc., bit a bit. → Repasá <a class="link" href="#registros">Operaciones con registros</a>.</div>
+    </details>
+  </section>
+
+  <footer>
+    <p>Material de estudio · <b>Álgebra de Boole — Unidad 3</b> · Tecnología de los Computadores y Sistemas Operativos (1653), FCE–UBA.<br>
+    Armado a partir de la teoría, la presentación de clase, la Guía 3 y su modelo de resolución. Usalo como repaso: probá primero, verificá después.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- hero binary row ---------- */
+  var seed = [1,0,1,1,0,0,1,0,1,1,0,1];
+  var row = document.getElementById('binrow');
+  seed.forEach(function(v){
+    var b=document.createElement('button');
+    b.className='bit'+(v?' on':'');
+    b.textContent=v?'1':'0';
+    b.setAttribute('aria-pressed', v?'true':'false');
+    b.addEventListener('click',function(){
+      var on=b.classList.toggle('on');
+      b.textContent=on?'1':'0';
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    row.appendChild(b);
+  });
+
+  /* ---------- SVG gate symbols ---------- */
+  function svgGate(type){
+    var s='<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg">';
+    var body='', bubble='', inLines='', outWire='', xtra='';
+    // input wires (2 inputs unless NOT)
+    if(type==='NOT'){
+      inLines='<line class="wire w-a" x1="4" y1="45" x2="34" y2="45"/>';
+      body='<path class="stroke" d="M34,20 L34,70 L78,45 Z"/>';
+      bubble='<circle class="stroke" cx="84" cy="45" r="6" fill="var(--paper)"/>';
+      outWire='<line class="wire w-z" x1="90" y1="45" x2="116" y2="45"/>';
+    } else {
+      inLines='<line class="wire w-a" x1="4" y1="30" x2="36" y2="30"/><line class="wire w-b" x1="4" y1="60" x2="36" y2="60"/>';
+      var neg = (type==='NAND'||type==='NOR'||type==='XNOR');
+      var isOR = (type==='OR'||type==='NOR'||type==='XOR'||type==='XNOR');
+      var isX  = (type==='XOR'||type==='XNOR');
+      if(!isOR){ // AND-shape
+        body='<path class="stroke" d="M36,16 L64,16 A29,29 0 0 1 64,74 L36,74 Z"/>';
+        var tip=93;
+        bubble= neg? '<circle class="stroke" cx="99" cy="45" r="6" fill="var(--paper)"/>':'';
+        outWire='<line class="wire w-z" x1="'+(neg?105:93)+'" y1="45" x2="116" y2="45"/>';
+      } else { // OR-shape
+        body='<path class="stroke" d="M34,16 Q54,45 34,74 Q70,74 92,45 Q70,16 34,16 Z"/>';
+        if(isX){ xtra='<path class="stroke" d="M28,16 Q48,45 28,74" style="fill:none"/>';
+          inLines='<line class="wire w-a" x1="4" y1="30" x2="32" y2="30"/><line class="wire w-b" x1="4" y1="60" x2="32" y2="60"/>';
+        }
+        bubble= neg? '<circle class="stroke" cx="98" cy="45" r="6" fill="var(--paper)"/>':'';
+        outWire='<line class="wire w-z" x1="'+(neg?104:92)+'" y1="45" x2="116" y2="45"/>';
+      }
+    }
+    return s+inLines+body+xtra+bubble+outWire+'</svg>';
+  }
+
+  /* ---------- gate definitions ---------- */
+  var GATES = {
+    AND:  {ex:'Z = A · B',      f:function(a,b){return a&b;}},
+    OR:   {ex:'Z = A + B',      f:function(a,b){return a|b;}},
+    NOT:  {ex:'Z = A\u0305',    f:function(a){return a?0:1;}, one:true},
+    NAND: {ex:'Z = A\u0305\u00B7\u0305B\u0305', f:function(a,b){return (a&b)?0:1;}},
+    NOR:  {ex:'Z = A\u0305+\u0305B\u0305',       f:function(a,b){return (a|b)?0:1;}},
+    XOR:  {ex:'Z = A \u2295 B',  f:function(a,b){return a^b;}},
+    XNOR: {ex:'Z = A\u2295\u0305B', f:function(a,b){return (a^b)?0:1;}}
+  };
+  var ORDER = ['AND','OR','NOT','NAND','NOR','XOR','XNOR'];
+
+  function ttRows(g){
+    var rows=[];
+    if(g.one){ [0,1].forEach(function(a){rows.push([a,g.f(a)]);}); }
+    else { [[0,0],[0,1],[1,0],[1,1]].forEach(function(p){rows.push([p[0],p[1],g.f(p[0],p[1])]);}); }
+    return rows;
+  }
+  function cell(v){return '<td class="c'+v+'">'+v+'</td>';}
+
+  /* ---------- reference cards ---------- */
+  var ref=document.getElementById('gateref');
+  ORDER.forEach(function(name){
+    var g=GATES[name];
+    var head = g.one? '<tr><th>A</th><th>Z</th></tr>' : '<tr><th>A</th><th>B</th><th>Z</th></tr>';
+    var body='';
+    ttRows(g).forEach(function(r){ body+='<tr>'+r.map(cell).join('')+'</tr>'; });
+    var card=document.createElement('div');
+    card.className='gate';
+    card.innerHTML='<h4>'+name+'</h4><div class="sym">'+svgGate(name)+'</div>'+
+      '<div class="ex">'+g.ex+'</div>'+
+      '<table><thead>'+head+'</thead><tbody>'+body+'</tbody></table>';
+    ref.appendChild(card);
+  });
+
+  /* ---------- interactive lab ---------- */
+  var state={gate:'AND', a:0, b:0};
+  var pick=document.getElementById('pick');
+  ORDER.forEach(function(name){
+    var btn=document.createElement('button');
+    btn.textContent=name;
+    btn.dataset.g=name;
+    if(name===state.gate) btn.classList.add('active');
+    btn.addEventListener('click',function(){
+      state.gate=name;
+      pick.querySelectorAll('button').forEach(function(x){x.classList.toggle('active',x.dataset.g===name);});
+      render();
+    });
+    pick.appendChild(btn);
+  });
+
+  var swWrap=document.getElementById('switches');
+  var symWrap=document.getElementById('labsym');
+  var lamp=document.getElementById('lamp');
+  var zexpr=document.getElementById('zexpr');
+  var ttWrap=document.getElementById('labtt');
+
+  function makeSwitch(key){
+    var wrap=document.createElement('div'); wrap.className='switch';
+    var lbl=document.createElement('span'); lbl.className='lbl'; lbl.textContent=key.toUpperCase();
+    var tog=document.createElement('div'); tog.className='toggle'; tog.setAttribute('role','switch'); tog.tabIndex=0;
+    var knob=document.createElement('div'); knob.className='knob'; knob.textContent='0';
+    tog.appendChild(knob);
+    function flip(){ state[key]=state[key]?0:1; render(); }
+    tog.addEventListener('click',flip);
+    tog.addEventListener('keydown',function(e){ if(e.key===' '||e.key==='Enter'){e.preventDefault();flip();} });
+    wrap.appendChild(lbl); wrap.appendChild(tog);
+    wrap._tog=tog; wrap._knob=knob; wrap._key=key;
+    return wrap;
+  }
+
+  function render(){
+    var g=GATES[state.gate];
+    var one=!!g.one;
+    // switches
+    swWrap.innerHTML='';
+    var sa=makeSwitch('a'); swWrap.appendChild(sa);
+    var sb=null;
+    if(!one){ sb=makeSwitch('b'); swWrap.appendChild(sb); }
+    // reflect state on switches
+    [sa, sb].forEach(function(s){ if(!s) return;
+      var v=state[s._key];
+      s._tog.classList.toggle('on', !!v);
+      s._tog.setAttribute('aria-checked', v?'true':'false');
+      s._knob.textContent=v;
+    });
+    // symbol
+    symWrap.innerHTML=svgGate(state.gate);
+    // output
+    var z = one? g.f(state.a) : g.f(state.a, state.b);
+    lamp.classList.toggle('on', !!z);
+    lamp.textContent=z;
+    zexpr.innerHTML=g.ex;
+    // hot wires
+    var wa=symWrap.querySelector('.w-a'), wb=symWrap.querySelector('.w-b'), wz=symWrap.querySelector('.w-z');
+    if(wa) wa.classList.toggle('hot', !!state.a);
+    if(wb) wb.classList.toggle('hot', !!state.b);
+    if(wz) wz.classList.toggle('hot', !!z);
+    // truth table with live row
+    var head = one? '<tr><th>A</th><th>Z</th></tr>' : '<tr><th>A</th><th>B</th><th>Z</th></tr>';
+    var body='';
+    ttRows(g).forEach(function(r){
+      var live = one? (r[0]===state.a) : (r[0]===state.a && r[1]===state.b);
+      body+='<tr'+(live?' class="live"':'')+'>'+r.map(cell).join('')+'</tr>';
+    });
+    ttWrap.innerHTML='<table><thead>'+head+'</thead><tbody>'+body+'</tbody></table>';
+  }
+  render();
+})();
+</script>
+</body>
+</html>
