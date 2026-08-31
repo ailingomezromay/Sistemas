@@ -436,4 +436,289 @@ R₃ = E/I₃ = 200/0,25 = 800 Ω</span></div>
 
 </div>
 </body>
+  <!-- ============================================================ -->
+<!-- UNIDAD 2 — SISTEMAS NUMÉRICOS                                -->
+<!-- Pegá este bloque dentro del <body> de tu HTML de la Unidad 1 -->
+<!-- ============================================================ -->
+<section class="unidad" id="unidad-2">
+
+  <style>
+    /* Estilos con alcance a la Unidad 2. Si ya tenés estilos globales,
+       podés borrar este <style> y reutilizar los tuyos. */
+    #unidad-2 {
+      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 900px;
+      margin: 2.5rem auto;
+      padding: 0 1.25rem;
+      color: #1f2933;
+      line-height: 1.65;
+    }
+    #unidad-2 h1 {
+      font-size: 1.9rem;
+      color: #0b3d66;
+      border-bottom: 3px solid #0b3d66;
+      padding-bottom: .5rem;
+      margin-bottom: 1.5rem;
+    }
+    #unidad-2 h2 {
+      font-size: 1.35rem;
+      color: #0b3d66;
+      margin-top: 2.2rem;
+      border-left: 5px solid #2a7ab0;
+      padding-left: .7rem;
+    }
+    #unidad-2 h3 {
+      font-size: 1.1rem;
+      color: #14507d;
+      margin-top: 1.4rem;
+    }
+    #unidad-2 p { margin: .6rem 0; }
+    #unidad-2 .destacado {
+      background: #eef5fb;
+      border-left: 4px solid #2a7ab0;
+      padding: .8rem 1rem;
+      border-radius: 4px;
+      margin: 1rem 0;
+    }
+    #unidad-2 .formula {
+      background: #f4f6f8;
+      border: 1px solid #d7dee5;
+      border-radius: 6px;
+      padding: .7rem 1rem;
+      font-family: "Consolas", "Courier New", monospace;
+      overflow-x: auto;
+      margin: 1rem 0;
+    }
+    #unidad-2 table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+      font-size: .95rem;
+    }
+    #unidad-2 th, #unidad-2 td {
+      border: 1px solid #cdd6df;
+      padding: .45rem .6rem;
+      text-align: center;
+    }
+    #unidad-2 th { background: #0b3d66; color: #fff; }
+    #unidad-2 tr:nth-child(even) td { background: #f4f8fb; }
+    #unidad-2 .nota {
+      font-size: .9rem;
+      color: #52616b;
+      font-style: italic;
+    }
+    #unidad-2 code {
+      background: #eef2f5;
+      padding: .1rem .35rem;
+      border-radius: 3px;
+      font-family: "Consolas", "Courier New", monospace;
+    }
+    #unidad-2 ul { margin: .5rem 0 .5rem 1.2rem; }
+    #unidad-2 .toc {
+      background: #f4f6f8;
+      border: 1px solid #d7dee5;
+      border-radius: 6px;
+      padding: 1rem 1.4rem;
+      margin-bottom: 2rem;
+    }
+    #unidad-2 .toc a { color: #14507d; text-decoration: none; }
+    #unidad-2 .toc a:hover { text-decoration: underline; }
+  </style>
+
+  <h1>Unidad 2 — Sistemas Numéricos</h1>
+
+  <nav class="toc">
+    <strong>Contenido</strong>
+    <ul>
+      <li><a href="#u2-analog">1. Magnitudes analógicas, digitales y binarias</a></li>
+      <li><a href="#u2-digitalizacion">2. Digitalización: muestreo y cuantificación</a></li>
+      <li><a href="#u2-sistemas">3. Sistemas de numeración</a></li>
+      <li><a href="#u2-posicional">4. Sistemas posicionales y representación polinómica</a></li>
+      <li><a href="#u2-bases">5. Bases usuales y conversiones</a></li>
+      <li><a href="#u2-bcd">6. Representación en BCD</a></li>
+      <li><a href="#u2-aritmetica">7. Aritmética binaria</a></li>
+      <li><a href="#u2-complementos">8. Complementos</a></li>
+      <li><a href="#u2-negativos">9. Representación de números negativos</a></li>
+      <li><a href="#u2-flags">10. Indicadores (flags) de la UAL</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <h2 id="u2-analog">1. Magnitudes analógicas, digitales y binarias</h2>
+  <p>Una <strong>magnitud analógica</strong> puede tomar cualquier valor dentro de un
+  rango: varía de forma continua y entre dos valores siempre hay infinitos intermedios
+  (ej.: temperatura, sonido, presión). Se representa con una <em>función continua</em>.</p>
+  <p>Una <strong>magnitud digital</strong> solo puede tomar un número finito de valores
+  discretos: hay "escalones" y no existen valores intermedios (ej.: cantidad de personas
+  en una sala). Se representa con una <em>función discontinua</em>.</p>
+  <p>Una <strong>magnitud binaria</strong> es un caso particular de la digital: solo puede
+  tomar <strong>dos valores</strong> (0 y 1, apagado/encendido, bajo/alto voltaje).</p>
+  <div class="destacado">
+    <strong>Relación clave:</strong> toda magnitud binaria es digital, pero no toda
+    magnitud digital es binaria. Una señal binaria es digital, pero una señal digital
+    no es necesariamente binaria.
+  </div>
+
+  <!-- 2 -->
+  <h2 id="u2-digitalizacion">2. Digitalización: muestreo y cuantificación</h2>
+  <p>Digitalizar es convertir una señal analógica a formato digital usando un
+  <strong>conversor A/D (ADC)</strong>. El proceso tiene dos pasos:</p>
+  <ul>
+    <li><strong>Muestreo:</strong> tomar el valor de la señal a intervalos regulares de tiempo.</li>
+    <li><strong>Cuantificación:</strong> redondear cada muestra al nivel discreto más cercano.</li>
+  </ul>
+  <p>Ese redondeo genera el <strong>error de cuantificación</strong> (ruido). Para reducirlo
+  se aumenta la cantidad de niveles, lo que exige más bits por muestra: con <code>n</code>
+  bits hay <code>2<sup>n</sup></code> niveles. El costo es mayor ancho de banda y mayor
+  tamaño de archivo. Para volver al mundo analógico (ej.: un parlante) se usa un
+  <strong>conversor D/A (DAC)</strong>.</p>
+  <div class="destacado">
+    <strong>Ventajas de lo digital:</strong> almacenamiento más compacto, transmisión y
+    procesamiento más eficientes, mejor tolerancia al ruido eléctrico y mayor velocidad
+    de procesamiento.
+  </div>
+
+  <!-- 3 -->
+  <h2 id="u2-sistemas">3. Sistemas de numeración</h2>
+  <p>Un <strong>sistema de numeración</strong> es un conjunto de símbolos y reglas de
+  generación que permiten construir todos los números válidos del sistema:</p>
+  <div class="formula">N = S + R</div>
+  <ul>
+    <li><strong>N</strong>: el sistema de numeración considerado.</li>
+    <li><strong>S</strong>: los símbolos permitidos.</li>
+    <li><strong>R</strong>: las reglas que indican qué números son válidos y cuáles no.</li>
+  </ul>
+  <h3>No posicionales</h3>
+  <p>El valor de cada símbolo es fijo, no depende de su posición dentro del número.
+  Ejemplo: el sistema romano (<code>XII</code>, <code>VII</code>).</p>
+  <h3>Posicionales o ponderados</h3>
+  <p>El valor de cada símbolo depende de su valor propio y también de la posición que
+  ocupa. Cada símbolo tiene dos valores: uno <strong>absoluto</strong> (por el signo) y
+  uno <strong>relativo</strong> o <em>peso</em> (por la posición). El decimal es posicional.</p>
+
+  <!-- 4 -->
+  <h2 id="u2-posicional">4. Sistemas posicionales y representación polinómica</h2>
+  <p>Definiciones básicas:</p>
+  <ul>
+    <li><strong>Dígito:</strong> cada uno de los símbolos que constituyen el sistema.</li>
+    <li><strong>Bit:</strong> un dígito binario (del inglés <em>Binary Digit</em>).</li>
+    <li><strong>Base:</strong> la cantidad de dígitos que forman el sistema.</li>
+  </ul>
+  <p>Cualquier número puede escribirse como suma de cada dígito por la base elevada a
+  la posición que ocupa. Ejemplo en decimal:</p>
+  <div class="formula">3435,62 = 3·10³ + 4·10² + 3·10¹ + 5·10⁰ + 6·10⁻¹ + 2·10⁻²</div>
+  <p>Generalizando para un número <code>N</code> de <code>n</code> dígitos enteros y
+  <code>k</code> fraccionarios, en base <code>B</code>:</p>
+  <div class="formula">N<sub>B</sub> = Σ a<sub>i</sub> · B<sup>i</sup>   (con i desde −k hasta n−1)</div>
+
+  <!-- 5 -->
+  <h2 id="u2-bases">5. Bases usuales y conversiones</h2>
+  <table>
+    <tr><th>Decimal</th><th>Binario (2)</th><th>Octal (8)</th><th>Hexadecimal (16)</th></tr>
+    <tr><td>0</td><td>0000</td><td>0</td><td>0</td></tr>
+    <tr><td>5</td><td>0101</td><td>5</td><td>5</td></tr>
+    <tr><td>9</td><td>1001</td><td>11</td><td>9</td></tr>
+    <tr><td>10</td><td>1010</td><td>12</td><td>A</td></tr>
+    <tr><td>15</td><td>1111</td><td>17</td><td>F</td></tr>
+    <tr><td>16</td><td>10000</td><td>20</td><td>10</td></tr>
+  </table>
+  <p class="nota">A mayor base, menor cantidad de dígitos para representar el mismo número.
+  En hexadecimal se usan las 6 primeras letras (A–F) además de los dígitos 0–9.</p>
+
+  <h3>De otra base a decimal — representación polinómica</h3>
+  <p>Se multiplica cada dígito por su peso y se suma:</p>
+  <div class="formula">1010₂ = 1·2³ + 0·2² + 1·2¹ + 0·2⁰ = 8 + 0 + 2 + 0 = 10</div>
+
+  <h3>De decimal a otra base — divisiones sucesivas</h3>
+  <p>Se divide el número por la base de llegada y se toman los <strong>restos</strong>,
+  leídos desde el último hacia el primero (del MSB al LSB):</p>
+  <div class="formula">67₁₀ = 1000011₂   (dividiendo 67 sucesivamente por 2)</div>
+
+  <h3>Base potencia de otra (atajo)</h3>
+  <p>Si una base es potencia de otra, se agrupan bits. Como <code>8 = 2³</code> se usan
+  <strong>3 bits por dígito octal</strong>; como <code>16 = 2⁴</code> se usan
+  <strong>4 bits por dígito hexadecimal</strong>:</p>
+  <div class="formula">35E₁₆ = 0011 0101 1110₂ = 1536₈</div>
+
+  <!-- 6 -->
+  <h2 id="u2-bcd">6. Representación en BCD</h2>
+  <p><strong>BCD</strong> (Decimal Codificado en Binario) representa cada dígito decimal
+  por separado con 4 bits. No es lo mismo que el binario del número completo:</p>
+  <div class="formula">739 en BCD = 0111 0011 1001   (12 bits)
+739 en binario = 1011100011    (10 bits)</div>
+
+  <!-- 7 -->
+  <h2 id="u2-aritmetica">7. Aritmética binaria</h2>
+  <p>La suma binaria genera un <strong>acarreo (carry)</strong> hacia la columna de la
+  izquierda; la resta genera un <strong>préstamo (borrow)</strong>.</p>
+  <h3>Tabla de suma binaria</h3>
+  <table>
+    <tr><th>+</th><th>0</th><th>1</th></tr>
+    <tr><td><strong>0</strong></td><td>0</td><td>1</td></tr>
+    <tr><td><strong>1</strong></td><td>1</td><td>10</td></tr>
+  </table>
+  <p class="nota"><code>1 + 1 = 10</code>: da 0 y me llevo 1 (carry). Ejemplo:
+  6 (<code>110</code>) + 5 (<code>101</code>) = 11 (<code>1011</code>).</p>
+
+  <!-- 8 -->
+  <h2 id="u2-complementos">8. Complementos</h2>
+  <p>El <strong>complemento a la base</strong> (o al módulo) de un número A es lo que le
+  falta para alcanzar una potencia de la base:</p>
+  <div class="formula">C(A) = Bⁿ − A     →  C₁₀(345) = 10³ − 345 = 655</div>
+  <p>El <strong>complemento a la base menos uno</strong> (o al módulo menos uno):</p>
+  <div class="formula">C(A) = (Bⁿ − 1) − A   →  C₉(345) = 999 − 345 = 654</div>
+  <p>En binario esto se vuelve muy simple:</p>
+  <ul>
+    <li><strong>Complemento a 1:</strong> se invierten todos los bits.
+      <code>C₁(0101) = 1010</code>.</li>
+    <li><strong>Complemento a 2:</strong> es el complemento a 1 más uno.
+      <code>C₂(0101) = 1010 + 1 = 1011</code>.
+      (Atajo: de derecha a izquierda, dejo igual hasta el primer 1 inclusive y después invierto.)</li>
+  </ul>
+
+  <!-- 9 -->
+  <h2 id="u2-negativos">9. Representación de números negativos</h2>
+  <p>Para representar negativos, los sistemas usan el <strong>bit más significativo</strong>
+  como signo: 0 = positivo, 1 = negativo. Con 4 bits, el patrón <code>1011</code> vale
+  distinto según la convención:</p>
+  <table>
+    <tr><th>Binario</th><th>Valor absoluto</th><th>Compl. a 2 (C₂)</th><th>Compl. a 1 (C₁)</th></tr>
+    <tr><td>0000</td><td>0</td><td>0</td><td>+0</td></tr>
+    <tr><td>0101</td><td>5</td><td>5</td><td>5</td></tr>
+    <tr><td>1000</td><td>−0</td><td>−8</td><td>−7</td></tr>
+    <tr><td>1011</td><td>−3</td><td>−5</td><td>−4</td></tr>
+    <tr><td>1111</td><td>−7</td><td>−1</td><td>−0</td></tr>
+  </table>
+  <p class="nota">Complemento a 2 es la convención más usada: no tiene doble cero y permite
+  restar mediante sumas sin sumar el carry al final.</p>
+
+  <!-- 10 -->
+  <h2 id="u2-flags">10. Indicadores (flags) de la UAL</h2>
+  <p>Los <strong>flags</strong> son bits que informan características del resultado de una
+  operación y se guardan en el registro de estado:</p>
+  <ul>
+    <li><strong>C — Carry (acarreo):</strong> hace falta un bit n+1. Es independiente del
+      signo; aparece sumando números con o sin signo.</li>
+    <li><strong>V — Overflow (desborde):</strong> solo con números <em>con signo</em>.
+      Ocurre al sumar dos positivos o dos negativos y obtener un resultado con el signo
+      contrario (incoherencia).</li>
+    <li><strong>Z — Zero:</strong> el resultado es cero.</li>
+    <li><strong>N — Negative (signo):</strong> indica el signo del resultado (bit más significativo).</li>
+    <li><strong>P — Parity (paridad):</strong> por convención, 1 si la cantidad de unos del
+      resultado es impar (para que el total, contando el bit de paridad, quede par).</li>
+    <li><strong>H — Half-Carry:</strong> acarreo desde el primer nibble (los 4 bits menos
+      significativos) en sumas de 8 bits.</li>
+  </ul>
+  <div class="destacado">
+    <strong>Idea central:</strong> la UAL no interpreta si los números tienen signo o no;
+    hace siempre la misma cuenta y activa los flags. Es el programador quien interpreta
+    el resultado según la convención que esté usando.
+  </div>
+
+  <p class="nota" style="margin-top:2rem;">Resumen de la Unidad 2 · TCySO 1653-2 · Sistemas Numéricos.</p>
+
+</section>
+<!-- ============================================================ -->
+<!-- FIN UNIDAD 2                                                 -->
+<!-- ============================================================ -->
 </html>
